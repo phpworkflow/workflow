@@ -27,7 +27,7 @@ interface IStorage
      *
      * @return IStorage
      */
-    public static function instance(string $dsn, ILogger $logger = null): self;
+    public static function instance(string $dsn, ?ILogger $logger = null): self;
 
     /**
      * Creates new workflow in the storage

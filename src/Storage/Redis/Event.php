@@ -12,7 +12,7 @@ class Event
 
     protected ?int $scheduled_at = null;
 
-    public function __construct(int $workflow_id, ?string $workflow_type = null, ?int $scheduled_at = null, string $created_at = null)
+    public function __construct(int $workflow_id, ?string $workflow_type = null, ?int $scheduled_at = null, ?string $created_at = null)
     {
         $this->workflow_id = $workflow_id;
         $this->workflow_type = $workflow_type;

@@ -41,6 +41,10 @@ class TPostgres extends Postgres {
     public function parent__get_host_pid_from_lock_string($lock): array {
         return parent::get_host_pid_from_lock_string($lock);
     }
+
+    public function parent__get_active_hosts(): array {
+        return parent::get_active_hosts();
+    }
 }
 
 class BatchLogsRegularAction extends RegularAction {
@@ -205,6 +209,17 @@ select status from workflow where workflow_id = :workflow_id;
 
         self::assertFalse(in_array(IStorage::STATUS_IN_PROGRESS, $statuses));
 
+    }
+
+    public function testGetActiveHosts(): void {
+        $this->doSql("insert into host (hostname) values ('test-host-1'), ('test-host-2')
+            on conflict (hostname) do update set updated_at = now()", []);
+
+        $hosts = $this->storage->parent__get_active_hosts();
+
+        $this->doSql("delete from host where hostname in ('test-host-1', 'test-host-2')", []);
+        self::assertContains('test-host-1', $hosts);
+        self::assertContains('test-host-2', $hosts);
     }
 
     public function testGetPidFromLock(): void {

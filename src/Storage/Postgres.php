@@ -59,7 +59,7 @@ class Postgres implements IStorage
      * @param ILogger|null $logger
      * @return IStorage
      */
-    public static function instance(string $dsn, ILogger $logger = null): IStorage
+    public static function instance(string $dsn, ?ILogger $logger = null): IStorage
     {
         if (self::$_storage === null) {
             self::$dsn = $dsn;
@@ -752,13 +752,7 @@ SQL;
      */
     protected function get_active_hosts(): array
     {
-        $result = $this->doSql("select hostname from host", []);
-
-        $hosts = [];
-        while ([$hostname] = $result->fetch(PDO::FETCH_NUM)) {
-            $hosts[] = $hostname;
-        }
-        return $hosts;
+        return $this->doSql("select hostname from host", [])->fetchAll(PDO::FETCH_COLUMN);
     }
 
     /**

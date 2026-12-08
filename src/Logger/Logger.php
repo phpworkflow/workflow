@@ -37,7 +37,7 @@ class Logger implements ILogger
      * @param string $log_level
      * @return ILogger
      */
-    public static function instance(IStorage $storage = null, string $log_level = self::WARN): ILogger
+    public static function instance(?IStorage $storage = null, string $log_level = self::WARN): ILogger
     {
         if (self::$logger === null) {
             self::$logger = new Logger();
@@ -65,7 +65,7 @@ class Logger implements ILogger
     /**
      * @param IStorage|null $storage
      */
-    protected function set_storage(IStorage $storage = null)
+    protected function set_storage(?IStorage $storage = null)
     {
         self::$storage = $storage;
     }
